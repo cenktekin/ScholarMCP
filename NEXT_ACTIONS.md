@@ -34,8 +34,8 @@ ScholarMCP\NEXT_ACTIONS.md oku — açık kalem yok, yalnız T10 (upstream tag) 
 | T7 | 400 satır üstü dosyaları böl (5 dosya) | L | ✅ 2026-11-15 — `src` içinde >400 satır dosya kalmadı |
 | T8 | `generate-docs-releases.mjs` tag listesini siliyor | S | ✅ 2026-11-15 — tag yoksa dosyaya dokunmuyor |
 | T9 | pnpm `ignored build scripts` (esbuild, sharp) | XS | ✅ 2026-11-15 — `allowBuilds` bool haritası |
-| T10 | Upstream `lstudlo/ScholarMCP` tag'lerini fork'a çek (`git fetch --tags upstream`) | XS | ⏳ AÇIK — düşük fayda, karar bekliyor |
-| T11 | GitHub Actions fork'ta hiç koşmuyor | S | 🚫 BLOKE — 2 push sonrası `actions/runs` `total_count: 0` |
+| T10 | Upstream `lstudlo/ScholarMCP` tag'lerini fork'a çek (`git fetch --tags upstream`) | XS | ✅ 2026-11-29 — **RED (YAPMA)**: fork kendi tag'ini `pnpm release` ile üretiyor; upstream tag listesi docs'ta sabit (T8 guard). Ek remote bağımlılığı faydasız |
+| T11 | GitHub Actions fork'ta hiç koşmuyor | S | ✅ 2026-11-29 — kök neden **fork gate**: push tetikleyicileri Actions sekmesinden enable edilene kadar koşmuyor. `workflow_dispatch` eklendi (`601ab12`) → dispatch run **success** (46268070419). Kalan: 1 tık enable (Cenk panel işi) |
 
 
 **Doğrulama (2026-11-01):** `pnpm check` ✅ · 59 test ✅ · `pack:dry-run` ✅ (Windows düzeltmesi sonrası) ·

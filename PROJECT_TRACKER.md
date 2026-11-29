@@ -87,8 +87,8 @@ Arşiv: `D:\projects\_yedek\scholarmcp-onarim-20261101-093029`
 | T7 | ~~400 satır üstü dosyaları böl~~ | — | ✅ 2026-11-15 — `src` içinde >400 satır dosya yok |
 | T8 | ~~`generate-docs-releases.mjs` tag listesini siliyor~~ | — | ✅ 2026-11-15 — tag yoksa dosyaya dokunmuyor |
 | T9 | ~~pnpm `ignored build scripts`~~ | — | ✅ 2026-11-15 — `allowBuilds` bool haritası |
-| T10 | Upstream `lstudlo/ScholarMCP` tag'lerini fork'a çekme (`git fetch --tags upstream`) | XS | T8 alternatifi; upstream remote tanımlı değil. Fayda düşük: fork kendi tag'ini `pnpm release` ile üretiyor |
-| T11 | GitHub Actions fork'ta hiç koşmuyor | S | **BLOKE**: 2 push (`4d3c4b5`, `db66a0f`) sonrası `actions/runs` `total_count: 0`; 4 workflow `active`; `workflow_dispatch` yok. Muhtemel neden private repo Actions kısıtı. T6'nın "CI yeşil" ayağı doğrulanamadı |
+| T10 | ~~Upstream `lstudlo/ScholarMCP` tag'lerini fork'a çekme~~ | — | ✅ 2026-11-29 — **RED (YAPMA)**: fork kendi tag'ini `pnpm release` ile üretiyor; upstream tag listesi docs'ta sabit duruyor (T8 guard'ı). `git fetch --tags upstream` ek remote bağımlılığı getirir, faydası sıfır |
+| T11 | GitHub Actions fork'ta hiç koşmuyor | S | ✅ 2026-11-29 — kök neden: **fork** (`lstudlo/ScholarMCP`). Push tetikleyicileri fork'ta Actions sekmesinden "enable" edilene kadar sessizce koşmuyor (kanıt: paths'e uyan 4 push → 0 run). `workflow_dispatch` test.yml'e eklendi (`601ab12`) ve dispatch ile **test workflow success** (run 46268070419). Kalan: Actions sekmesinden 1 tık enable (Cenk panel işi) |
 | — | Stale `dist/` yenileme | — | Ertelendi: `prepack` zaten build ediyor, düşük değer |
 | — | Upstream drift / geri-merge stratejisi | — | Ertelendi: stratejik karar bekliyor |
 | — | `RESEARCH_SEMANTIC_ENGINE=cloud-llm` için OpenAI-uyumlu uç | — | Ertelendi: kullanım kanıtı gelince |
