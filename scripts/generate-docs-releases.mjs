@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,7 +35,13 @@ const toGitHubHttpUrl = (remote) => {
 const packageJson = JSON.parse(readFileSync(resolve(repoRoot, 'packages/scholar-mcp/package.json'), 'utf8'));
 const currentVersion = packageJson.version ?? 'unknown';
 
-const tagRowsRaw = run("git for-each-ref --sort=-v:refname --format='%(refname:short)|%(creatordate:short)|%(subject)' refs/tags");
+// execFileSync avoids shell quoting: single-quoted --format breaks on Windows cmd
+// (the literal quotes leak into refname and the semver regex rejects them).
+const tagRowsRaw = execFileSync(
+  'git',
+  ['for-each-ref', '--sort=-v:refname', '--format=%(refname:short)|%(creatordate:short)|%(subject)', 'refs/tags'],
+  { cwd: repoRoot, stdio: ['ignore', 'pipe', 'ignore'], encoding: 'utf8' }
+).trim();
 
 const rows = tagRowsRaw
   .split('\n')
