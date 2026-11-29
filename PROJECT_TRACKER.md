@@ -89,6 +89,8 @@ Arşiv: `D:\projects\_yedek\scholarmcp-onarim-20261101-093029`
 | T9 | ~~pnpm `ignored build scripts`~~ | — | ✅ 2026-11-15 — `allowBuilds` bool haritası |
 | T10 | ~~Upstream `lstudlo/ScholarMCP` tag'lerini fork'a çekme~~ | — | ✅ 2026-11-29 — **RED (YAPMA)**: fork kendi tag'ini `pnpm release` ile üretiyor; upstream tag listesi docs'ta sabit duruyor (T8 guard'ı). `git fetch --tags upstream` ek remote bağımlılığı getirir, faydası sıfır |
 | T11 | GitHub Actions fork'ta hiç koşmuyor | S | ✅ 2026-11-29 — kök neden: **fork** (`lstudlo/ScholarMCP`). Push tetikleyicileri fork'ta Actions sekmesinden "enable" edilene kadar sessizce koşmuyor (kanıt: paths'e uyan 4 push → 0 run). `workflow_dispatch` test.yml'e eklendi (`601ab12`) ve dispatch ile **test workflow success** (run 46268070419). Kalan: Actions sekmesinden 1 tık enable (Cenk panel işi) |
+| T11.1 | Enable sonrası push doğrulaması | XS | ✅ 2026-11-29 — Cenk Actions enable tıkladı; push `0032aa6` → `test` + `docs` event:push koştu. `test` **success** (46268560802) |
+| T11.2 | `docs` workflow push'ta failure | XS | ✅ 2026-11-29 — kök neden: fork upstream tag'lerini taşıyor; CI'da generator fork URL'li index üretiyor, lokalde ise Windows cmd tek-tırnak quotingle tag listesi 0 görünüyordu. `generate-docs-releases.mjs` `execFileSync` ile portable yapıldı + releases index fork tag'leriyle yeniden üretildi (`4205d9b`) → `docs` push run **success** (46268692459) |
 | — | Stale `dist/` yenileme | — | Ertelendi: `prepack` zaten build ediyor, düşük değer |
 | — | Upstream drift / geri-merge stratejisi | — | Ertelendi: stratejik karar bekliyor |
 | — | `RESEARCH_SEMANTIC_ENGINE=cloud-llm` için OpenAI-uyumlu uç | — | Ertelendi: kullanım kanıtı gelince |

@@ -36,6 +36,8 @@ ScholarMCP\NEXT_ACTIONS.md oku — açık kalem yok, yalnız T10 (upstream tag) 
 | T9 | pnpm `ignored build scripts` (esbuild, sharp) | XS | ✅ 2026-11-15 — `allowBuilds` bool haritası |
 | T10 | Upstream `lstudlo/ScholarMCP` tag'lerini fork'a çek (`git fetch --tags upstream`) | XS | ✅ 2026-11-29 — **RED (YAPMA)**: fork kendi tag'ini `pnpm release` ile üretiyor; upstream tag listesi docs'ta sabit (T8 guard). Ek remote bağımlılığı faydasız |
 | T11 | GitHub Actions fork'ta hiç koşmuyor | S | ✅ 2026-11-29 — kök neden **fork gate**: push tetikleyicileri Actions sekmesinden enable edilene kadar koşmuyor. `workflow_dispatch` eklendi (`601ab12`) → dispatch run **success** (46268070419). Kalan: 1 tık enable (Cenk panel işi) |
+| T11.1 | Enable sonrası push doğrulaması | XS | ✅ 2026-11-29 — Cenk enable tıkladı; push `0032aa6` → `test` (push) **success** (46268560802) |
+| T11.2 | `docs` workflow push'ta failure | XS | ✅ 2026-11-29 — fork upstream tag'lerini taşıyor; `generate-docs-releases.mjs` Windows cmd tek-tırnak quotingle lokalde 0 tag görüyordu → `execFileSync` portable fix + index fork tag'leriyle yeniden üretildi (`4205d9b`) → `docs` push run **success** (46268692459) |
 
 
 **Doğrulama (2026-11-01):** `pnpm check` ✅ · 59 test ✅ · `pack:dry-run` ✅ (Windows düzeltmesi sonrası) ·
